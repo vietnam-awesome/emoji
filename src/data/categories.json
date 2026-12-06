@@ -2,106 +2,106 @@
   {
     "slug": "other",
     "name": "Other",
-    "count": 131831,
-    "animated": 37660,
-    "static": 94171
+    "count": 132239,
+    "animated": 37762,
+    "static": 94477
   },
   {
     "slug": "reactions",
     "name": "Reactions",
-    "count": 23939,
-    "animated": 3679,
-    "static": 20260
+    "count": 24246,
+    "animated": 3715,
+    "static": 20531
   },
   {
     "slug": "animals",
     "name": "Animals",
-    "count": 12892,
-    "animated": 2882,
-    "static": 10010
+    "count": 12975,
+    "animated": 2905,
+    "static": 10070
   },
   {
     "slug": "gaming",
     "name": "Gaming",
-    "count": 9601,
-    "animated": 605,
-    "static": 8996
+    "count": 9675,
+    "animated": 638,
+    "static": 9037
   },
   {
     "slug": "meme",
     "name": "Meme",
-    "count": 7842,
-    "animated": 559,
-    "static": 7283
+    "count": 4921,
+    "animated": 235,
+    "static": 4686
   },
   {
     "slug": "entertainment",
     "name": "Entertainment",
-    "count": 4529,
-    "animated": 399,
-    "static": 4130
+    "count": 4678,
+    "animated": 416,
+    "static": 4262
   },
   {
     "slug": "people",
     "name": "People",
-    "count": 4434,
-    "animated": 1079,
-    "static": 3355
+    "count": 4511,
+    "animated": 1083,
+    "static": 3428
   },
   {
     "slug": "activities",
     "name": "Activities",
-    "count": 4340,
-    "animated": 1678,
+    "count": 4341,
+    "animated": 1679,
     "static": 2662
   },
   {
     "slug": "brands",
     "name": "Brands",
-    "count": 3932,
-    "animated": 107,
-    "static": 3825
+    "count": 4006,
+    "animated": 110,
+    "static": 3896
   },
   {
     "slug": "nature",
     "name": "Nature",
-    "count": 3811,
-    "animated": 978,
-    "static": 2833
+    "count": 3814,
+    "animated": 979,
+    "static": 2835
   },
   {
     "slug": "symbols",
     "name": "Symbols",
-    "count": 2403,
-    "animated": 308,
-    "static": 2095
+    "count": 2482,
+    "animated": 313,
+    "static": 2169
   },
   {
     "slug": "objects",
     "name": "Objects",
-    "count": 2139,
-    "animated": 472,
-    "static": 1667
+    "count": 2220,
+    "animated": 473,
+    "static": 1747
   },
   {
     "slug": "food-drink",
     "name": "Food & Drink",
-    "count": 1930,
+    "count": 1933,
     "animated": 964,
-    "static": 966
+    "static": 969
   },
   {
     "slug": "flags",
     "name": "Flags",
-    "count": 1349,
-    "animated": 143,
-    "static": 1206
+    "count": 1424,
+    "animated": 145,
+    "static": 1279
   },
   {
     "slug": "travel-places",
     "name": "Travel & Places",
-    "count": 531,
+    "count": 532,
     "animated": 311,
-    "static": 220
+    "static": 221
   }
 ]
