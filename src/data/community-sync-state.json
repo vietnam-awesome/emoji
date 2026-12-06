@@ -2,15 +2,15 @@
   "slackmojis": {
     "mode": "recent",
     "endpoint": "https://slackmojis.com/emojis.json",
-    "catalogPages": 213,
-    "discovered": 106466,
-    "sensitiveFilteredThisRun": 343,
-    "safeCandidates": 106123,
-    "missingBeforeRun": 1550,
+    "catalogPages": 214,
+    "discovered": 106902,
+    "sensitiveFilteredThisRun": 345,
+    "safeCandidates": 106557,
+    "missingBeforeRun": 1910,
     "attemptedThisRun": 75,
     "importedThisRun": 75,
     "failedThisRun": 0,
-    "lastRunAt": "2026-11-15T19:01:37.037Z"
+    "lastRunAt": "2026-12-06T20:47:48.028Z"
   },
   "discadia": {
     "cursor": 0,

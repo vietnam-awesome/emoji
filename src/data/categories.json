@@ -2,9 +2,9 @@
   {
     "slug": "other",
     "name": "Other",
-    "count": 131831,
-    "animated": 37660,
-    "static": 94171
+    "count": 131896,
+    "animated": 37672,
+    "static": 94224
   },
   {
     "slug": "reactions",
@@ -16,9 +16,9 @@
   {
     "slug": "animals",
     "name": "Animals",
-    "count": 12892,
+    "count": 12894,
     "animated": 2882,
-    "static": 10010
+    "static": 10012
   },
   {
     "slug": "gaming",
@@ -44,9 +44,9 @@
   {
     "slug": "people",
     "name": "People",
-    "count": 4434,
+    "count": 4435,
     "animated": 1079,
-    "static": 3355
+    "static": 3356
   },
   {
     "slug": "activities",
@@ -58,16 +58,16 @@
   {
     "slug": "brands",
     "name": "Brands",
-    "count": 3932,
+    "count": 3933,
     "animated": 107,
-    "static": 3825
+    "static": 3826
   },
   {
     "slug": "nature",
     "name": "Nature",
-    "count": 3811,
-    "animated": 978,
-    "static": 2833
+    "count": 3814,
+    "animated": 980,
+    "static": 2834
   },
   {
     "slug": "symbols",
@@ -79,16 +79,16 @@
   {
     "slug": "objects",
     "name": "Objects",
-    "count": 2139,
-    "animated": 472,
+    "count": 2140,
+    "animated": 473,
     "static": 1667
   },
   {
     "slug": "food-drink",
     "name": "Food & Drink",
-    "count": 1930,
-    "animated": 964,
-    "static": 966
+    "count": 1932,
+    "animated": 965,
+    "static": 967
   },
   {
     "slug": "flags",
