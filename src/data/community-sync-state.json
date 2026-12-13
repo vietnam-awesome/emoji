@@ -354,7 +354,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:32:42.821Z"
+        "lastRunAt": "2026-12-13T13:44:37.979Z"
       },
       "animated": {
         "name": "Animated",
@@ -366,7 +366,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 15,
-        "lastRunAt": "2026-09-27T05:33:04.357Z"
+        "lastRunAt": "2026-12-13T13:44:57.054Z"
       },
       "anime": {
         "name": "Anime",
@@ -378,7 +378,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 5,
-        "lastRunAt": "2026-09-27T05:33:22.876Z"
+        "lastRunAt": "2026-12-13T13:45:15.129Z"
       },
       "blobs": {
         "name": "Blobs",
@@ -390,7 +390,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:33:43.580Z"
+        "lastRunAt": "2026-12-13T13:45:36.476Z"
       },
       "blue": {
         "name": "Blue",
@@ -402,7 +402,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:34:04.019Z"
+        "lastRunAt": "2026-12-13T13:45:56.660Z"
       },
       "blurple": {
         "name": "Blurple",
@@ -414,7 +414,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:34:21.798Z"
+        "lastRunAt": "2026-12-13T13:46:14.200Z"
       },
       "bunny": {
         "name": "Bunny",
@@ -426,7 +426,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 4,
-        "lastRunAt": "2026-09-27T05:34:44.898Z"
+        "lastRunAt": "2026-12-13T13:46:32.703Z"
       },
       "cat": {
         "name": "Cat",
@@ -438,7 +438,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 6,
-        "lastRunAt": "2026-09-27T05:35:03.334Z"
+        "lastRunAt": "2026-12-13T13:46:50.712Z"
       },
       "celebrity": {
         "name": "Celebrity",
@@ -450,7 +450,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:35:21.368Z"
+        "lastRunAt": "2026-12-13T13:47:08.219Z"
       },
       "crying": {
         "name": "Crying",
@@ -462,7 +462,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:35:42.131Z"
+        "lastRunAt": "2026-12-13T13:47:28.510Z"
       },
       "crypto": {
         "name": "Crypto",
@@ -474,7 +474,7 @@
         "nextBatch": null,
         "complete": true,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:35:43.166Z"
+        "lastRunAt": "2026-12-13T13:47:29.465Z"
       },
       "cute": {
         "name": "Cute",
@@ -486,7 +486,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 2,
-        "lastRunAt": "2026-09-27T05:36:01.662Z"
+        "lastRunAt": "2026-12-13T13:47:47.561Z"
       },
       "dancing": {
         "name": "Dancing",
@@ -498,7 +498,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:36:41.626Z"
+        "lastRunAt": "2026-12-13T13:48:06.187Z"
       },
       "dog": {
         "name": "Dog",
@@ -510,7 +510,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 4,
-        "lastRunAt": "2026-09-27T05:37:04.887Z"
+        "lastRunAt": "2026-12-13T13:48:28.919Z"
       },
       "fire": {
         "name": "Fire",
@@ -522,7 +522,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 12,
-        "lastRunAt": "2026-09-27T05:37:26.179Z"
+        "lastRunAt": "2026-12-13T13:48:48.908Z"
       },
       "furry": {
         "name": "Furry",
@@ -534,7 +534,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 7,
-        "lastRunAt": "2026-09-27T05:37:45.849Z"
+        "lastRunAt": "2026-12-13T13:49:08.105Z"
       },
       "gaming": {
         "name": "Gaming",
@@ -546,19 +546,19 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 2,
-        "lastRunAt": "2026-09-27T05:38:04.629Z"
+        "lastRunAt": "2026-12-13T13:49:26.578Z"
       },
       "happy": {
         "name": "Happy",
         "url": "https://discords.com/emoji-list/tag/Happy",
-        "discovered": 489,
+        "discovered": 495,
         "startBatch": 1,
         "batchesRequested": 25,
         "lastBatchReached": 25,
         "nextBatch": 26,
         "complete": false,
-        "adultFiltered": 11,
-        "lastRunAt": "2026-09-27T05:38:25.585Z"
+        "adultFiltered": 5,
+        "lastRunAt": "2026-12-13T13:49:47.114Z"
       },
       "head": {
         "name": "Head",
@@ -570,7 +570,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 8,
-        "lastRunAt": "2026-09-27T05:38:51.683Z"
+        "lastRunAt": "2026-12-13T13:50:06.160Z"
       },
       "heart": {
         "name": "Heart",
@@ -582,7 +582,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 7,
-        "lastRunAt": "2026-09-27T05:39:10.341Z"
+        "lastRunAt": "2026-12-13T13:50:24.282Z"
       },
       "laughing": {
         "name": "Laughing",
@@ -594,7 +594,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 9,
-        "lastRunAt": "2026-09-27T05:39:31.364Z"
+        "lastRunAt": "2026-12-13T13:50:44.401Z"
       },
       "logo": {
         "name": "Logo",
@@ -606,7 +606,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:39:50.600Z"
+        "lastRunAt": "2026-12-13T13:51:06.111Z"
       },
       "memes": {
         "name": "Memes",
@@ -618,7 +618,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 10,
-        "lastRunAt": "2026-09-27T05:40:09.062Z"
+        "lastRunAt": "2026-12-13T13:51:24.282Z"
       },
       "minecraft": {
         "name": "Minecraft",
@@ -630,7 +630,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:40:53.599Z"
+        "lastRunAt": "2026-12-13T13:52:11.986Z"
       },
       "neko": {
         "name": "Neko",
@@ -642,7 +642,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 5,
-        "lastRunAt": "2026-09-27T05:41:14.935Z"
+        "lastRunAt": "2026-12-13T13:52:33.082Z"
       },
       "orange": {
         "name": "Orange",
@@ -654,7 +654,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:41:33.610Z"
+        "lastRunAt": "2026-12-13T13:52:58.336Z"
       },
       "panda": {
         "name": "Panda",
@@ -666,7 +666,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:41:53.473Z"
+        "lastRunAt": "2026-12-13T13:53:17.676Z"
       },
       "party": {
         "name": "Party",
@@ -678,19 +678,19 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:42:12.508Z"
+        "lastRunAt": "2026-12-13T13:53:36.071Z"
       },
       "pepe": {
         "name": "Pepe",
         "url": "https://discords.com/emoji-list/tag/Pepe",
-        "discovered": 493,
+        "discovered": 492,
         "startBatch": 1,
         "batchesRequested": 25,
         "lastBatchReached": 25,
         "nextBatch": 26,
         "complete": false,
-        "adultFiltered": 7,
-        "lastRunAt": "2026-09-27T05:42:30.830Z"
+        "adultFiltered": 8,
+        "lastRunAt": "2026-12-13T13:53:54.210Z"
       },
       "pixel": {
         "name": "Pixel",
@@ -702,7 +702,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 4,
-        "lastRunAt": "2026-09-27T05:42:48.804Z"
+        "lastRunAt": "2026-12-13T13:54:19.235Z"
       },
       "purple": {
         "name": "Purple",
@@ -714,7 +714,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 3,
-        "lastRunAt": "2026-09-27T05:43:08.328Z"
+        "lastRunAt": "2026-12-13T13:54:39.344Z"
       },
       "red": {
         "name": "Red",
@@ -726,7 +726,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 3,
-        "lastRunAt": "2026-09-27T05:43:27.530Z"
+        "lastRunAt": "2026-12-13T13:54:58.418Z"
       },
       "roblox": {
         "name": "Roblox",
@@ -738,7 +738,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:43:45.971Z"
+        "lastRunAt": "2026-12-13T13:55:16.448Z"
       },
       "role-icons": {
         "name": "Role Icons",
@@ -750,19 +750,19 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:44:03.858Z"
+        "lastRunAt": "2026-12-13T13:55:33.909Z"
       },
       "sad": {
         "name": "Sad",
         "url": "https://discords.com/emoji-list/tag/Sad",
-        "discovered": 498,
+        "discovered": 497,
         "startBatch": 1,
         "batchesRequested": 25,
         "lastBatchReached": 25,
         "nextBatch": 26,
         "complete": false,
-        "adultFiltered": 2,
-        "lastRunAt": "2026-09-27T05:44:25.788Z"
+        "adultFiltered": 3,
+        "lastRunAt": "2026-12-13T13:55:54.941Z"
       },
       "skull": {
         "name": "Skull",
@@ -774,7 +774,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:44:44.350Z"
+        "lastRunAt": "2026-12-13T13:56:13.230Z"
       },
       "sparkle": {
         "name": "Sparkle",
@@ -786,7 +786,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 7,
-        "lastRunAt": "2026-09-27T05:45:03.570Z"
+        "lastRunAt": "2026-12-13T13:56:31.765Z"
       },
       "star": {
         "name": "Star",
@@ -798,7 +798,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:45:24.977Z"
+        "lastRunAt": "2026-12-13T13:56:52.693Z"
       },
       "thinking": {
         "name": "Thinking",
@@ -810,7 +810,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 1,
-        "lastRunAt": "2026-09-27T05:45:47.660Z"
+        "lastRunAt": "2026-12-13T13:57:14.305Z"
       },
       "utility": {
         "name": "Utility",
@@ -822,7 +822,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 4,
-        "lastRunAt": "2026-09-27T05:46:05.372Z"
+        "lastRunAt": "2026-12-13T13:57:31.638Z"
       },
       "valorant": {
         "name": "Valorant",
@@ -834,7 +834,7 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 2,
-        "lastRunAt": "2026-09-27T05:46:23.941Z"
+        "lastRunAt": "2026-12-13T13:58:33.921Z"
       },
       "verified": {
         "name": "Verified",
@@ -846,17 +846,17 @@
         "nextBatch": 26,
         "complete": false,
         "adultFiltered": 0,
-        "lastRunAt": "2026-09-27T05:46:43.116Z"
+        "lastRunAt": "2026-12-13T13:58:52.639Z"
       }
     },
-    "discovered": 17210,
-    "adultFilteredThisRun": 145,
+    "discovered": 17191,
+    "adultFilteredThisRun": 141,
     "purgedAdultRecords": 0,
     "purgedAdultAssets": 0,
-    "missingBeforeRun": 178,
+    "missingBeforeRun": 424,
     "attemptedThisRun": 75,
     "importedThisRun": 75,
     "failedThisRun": 0,
-    "lastRunAt": "2026-09-27T05:46:44.260Z"
+    "lastRunAt": "2026-12-13T13:58:53.762Z"
   }
 }
