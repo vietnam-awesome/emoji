@@ -26,7 +26,20 @@ const runNode = (file, args = [], env = process.env) => exec(process.execPath, [
 ], { env, stdio: 'inherit' });
 
 if (git('branch', '--show-current') !== branch) throw new Error('Wrong branch checkout.');
-if (git('status', '--porcelain')) throw new Error('Worktree must be clean before reconciling.');
+// Importers also write a disposable API snapshot outside the committed data paths.
+// The data branch intentionally has no app .gitignore. Only remove this exact
+// untracked file; never discard tracked changes or other untracked files.
+const generatedApi = 'public/api/emojis.json';
+const status = () => git('status', '--porcelain', '--untracked-files=all');
+const dirty = status();
+if (dirty === '?? ' + generatedApi) {
+  rmSync(generatedApi);
+  console.log('[reconcile] Removed untracked generated API snapshot.');
+}
+const remaining = status();
+if (remaining) {
+  throw new Error('Worktree must be clean before reconciling.\n' + remaining);
+}
 git('fetch', 'origin', 'data');
 const dataHead = git('rev-parse', 'origin/data');
 const importHead = git('rev-parse', 'HEAD');
