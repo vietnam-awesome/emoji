@@ -1,7 +1,7 @@
 {
   "version": 1,
   "taxonomyVersion": 1,
-  "total": 215577,
+  "total": 215652,
   "chunkSize": 2500,
   "chunks": [
     {
@@ -355,6 +355,10 @@
     {
       "file": "delta-slackmojis-01fc2326dcf0926df8f6.json",
       "count": 74
+    },
+    {
+      "file": "delta-discords-9f4dc768b05a72084660.json",
+      "count": 75
     }
   ]
 }

@@ -2,30 +2,30 @@
   {
     "slug": "other",
     "name": "Other",
-    "count": 131882,
+    "count": 131901,
     "animated": 37670,
-    "static": 94212
+    "static": 94231
   },
   {
     "slug": "reactions",
     "name": "Reactions",
-    "count": 23946,
+    "count": 23948,
     "animated": 3680,
-    "static": 20266
+    "static": 20268
   },
   {
     "slug": "animals",
     "name": "Animals",
-    "count": 12893,
+    "count": 12894,
     "animated": 2882,
-    "static": 10011
+    "static": 10012
   },
   {
     "slug": "gaming",
     "name": "Gaming",
-    "count": 9603,
+    "count": 9637,
     "animated": 605,
-    "static": 8998
+    "static": 9032
   },
   {
     "slug": "meme",
@@ -44,16 +44,16 @@
   {
     "slug": "people",
     "name": "People",
-    "count": 4437,
+    "count": 4454,
     "animated": 1079,
-    "static": 3358
+    "static": 3375
   },
   {
     "slug": "activities",
     "name": "Activities",
-    "count": 4341,
+    "count": 4343,
     "animated": 1678,
-    "static": 2663
+    "static": 2665
   },
   {
     "slug": "brands",
