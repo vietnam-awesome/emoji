@@ -1,7 +1,7 @@
 {
   "version": 1,
   "taxonomyVersion": 1,
-  "total": 215577,
+  "total": 214072,
   "chunkSize": 2500,
   "chunks": [
     {
@@ -334,19 +334,19 @@
     },
     {
       "file": "chunk-0083.json",
-      "count": 2500
+      "count": 2102
     },
     {
       "file": "chunk-0084.json",
-      "count": 2500
+      "count": 1539
     },
     {
       "file": "chunk-0085.json",
-      "count": 2500
+      "count": 965
     },
     {
       "file": "chunk-0086.json",
-      "count": 1581
+      "count": 1404
     },
     {
       "file": "delta-emojigg-7e3d6faadfd6c2aa8513.json",
@@ -355,6 +355,10 @@
     {
       "file": "delta-slackmojis-01fc2326dcf0926df8f6.json",
       "count": 74
+    },
+    {
+      "file": "delta-emojigg-758c08bf14e0ac59dec0.json",
+      "count": 1566
     }
   ]
 }
