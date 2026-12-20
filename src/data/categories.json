@@ -2,22 +2,22 @@
   {
     "slug": "other",
     "name": "Other",
-    "count": 131882,
-    "animated": 37670,
-    "static": 94212
+    "count": 131949,
+    "animated": 37704,
+    "static": 94245
   },
   {
     "slug": "reactions",
     "name": "Reactions",
-    "count": 23946,
-    "animated": 3680,
+    "count": 23950,
+    "animated": 3684,
     "static": 20266
   },
   {
     "slug": "animals",
     "name": "Animals",
-    "count": 12893,
-    "animated": 2882,
+    "count": 12894,
+    "animated": 2883,
     "static": 10011
   },
   {
@@ -86,8 +86,8 @@
   {
     "slug": "food-drink",
     "name": "Food & Drink",
-    "count": 1930,
-    "animated": 964,
+    "count": 1933,
+    "animated": 967,
     "static": 966
   },
   {
