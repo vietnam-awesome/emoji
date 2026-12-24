@@ -34,12 +34,15 @@ const generatedApiSnapshots = new Set([
   'public/api/categories.json'
 ]);
 const status = () => git('status', '--porcelain', '--untracked-files=all');
-for (const line of status().split('\n').filter(Boolean)) {
-  if (!line.startsWith('?? ')) continue;
-  const file = line.slice(3);
-  if (!generatedApiSnapshots.has(file)) continue;
-  rmSync(file);
-  console.log('[reconcile] Removed untracked generated API snapshot: ' + file);
+const dirty = status().split('\n').filter(Boolean);
+if (dirty.length && dirty.every((line) =>
+  line.startsWith('?? ') && generatedApiSnapshots.has(line.slice(3))
+)) {
+  for (const line of dirty) {
+    const file = line.slice(3);
+    rmSync(file);
+    console.log('[reconcile] Removed untracked generated API snapshot: ' + file);
+  }
 }
 const remaining = status();
 if (remaining) {
