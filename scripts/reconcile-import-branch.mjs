@@ -26,15 +26,20 @@ const runNode = (file, args = [], env = process.env) => exec(process.execPath, [
 ], { env, stdio: 'inherit' });
 
 if (git('branch', '--show-current') !== branch) throw new Error('Wrong branch checkout.');
-// Importers also write a disposable API snapshot outside the committed data paths.
-// The data branch intentionally has no app .gitignore. Only remove this exact
-// untracked file; never discard tracked changes or other untracked files.
-const generatedApi = 'public/api/emojis.json';
+// Importers write disposable API snapshots outside committed data paths.
+// The data branch intentionally has no app .gitignore. Remove only known
+// untracked generated files; never discard tracked changes or other files.
+const generatedApiSnapshots = new Set([
+  'public/api/emojis.json',
+  'public/api/categories.json'
+]);
 const status = () => git('status', '--porcelain', '--untracked-files=all');
-const dirty = status();
-if (dirty === '?? ' + generatedApi) {
-  rmSync(generatedApi);
-  console.log('[reconcile] Removed untracked generated API snapshot.');
+for (const line of status().split('\n').filter(Boolean)) {
+  if (!line.startsWith('?? ')) continue;
+  const file = line.slice(3);
+  if (!generatedApiSnapshots.has(file)) continue;
+  rmSync(file);
+  console.log('[reconcile] Removed untracked generated API snapshot: ' + file);
 }
 const remaining = status();
 if (remaining) {
