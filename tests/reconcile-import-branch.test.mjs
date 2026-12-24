@@ -46,6 +46,26 @@ test('reconcile removes only the generated untracked API snapshot', t => {
   assert.equal(f.git('status', '--porcelain'), '');
 });
 
+test('reconcile removes both generated API snapshots', t => {
+  const f = fixture(t);
+  f.write(generated, '[]');
+  f.write('public/api/categories.json', '[]');
+  const result = f.run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /Already based on the latest data/);
+  assert.equal(f.exists(generated), false);
+  assert.equal(f.exists('public/api/categories.json'), false);
+  assert.equal(f.git('status', '--porcelain'), '');
+});
+
+test('reconcile removes only generated categories snapshot', t => {
+  const f = fixture(t);
+  f.write('public/api/categories.json', '[]');
+  const result = f.run();
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(f.exists('public/api/categories.json'), false);
+});
+
 test('reconcile preserves tracked modifications', t => {
   const f = fixture(t);
   f.write(generated, '[]');
