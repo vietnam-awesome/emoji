@@ -2,30 +2,30 @@
   {
     "slug": "other",
     "name": "Other",
-    "count": 131882,
-    "animated": 37670,
-    "static": 94212
+    "count": 131945,
+    "animated": 37690,
+    "static": 94255
   },
   {
     "slug": "reactions",
     "name": "Reactions",
-    "count": 23946,
+    "count": 23949,
     "animated": 3680,
-    "static": 20266
+    "static": 20269
   },
   {
     "slug": "animals",
     "name": "Animals",
-    "count": 12893,
+    "count": 12894,
     "animated": 2882,
-    "static": 10011
+    "static": 10012
   },
   {
     "slug": "gaming",
     "name": "Gaming",
-    "count": 9603,
+    "count": 9604,
     "animated": 605,
-    "static": 8998
+    "static": 8999
   },
   {
     "slug": "meme",
@@ -44,8 +44,8 @@
   {
     "slug": "people",
     "name": "People",
-    "count": 4437,
-    "animated": 1079,
+    "count": 4439,
+    "animated": 1081,
     "static": 3358
   },
   {
@@ -58,9 +58,9 @@
   {
     "slug": "brands",
     "name": "Brands",
-    "count": 3932,
+    "count": 3933,
     "animated": 107,
-    "static": 3825
+    "static": 3826
   },
   {
     "slug": "nature",
@@ -72,8 +72,8 @@
   {
     "slug": "symbols",
     "name": "Symbols",
-    "count": 2404,
-    "animated": 308,
+    "count": 2405,
+    "animated": 309,
     "static": 2096
   },
   {
@@ -100,8 +100,8 @@
   {
     "slug": "travel-places",
     "name": "Travel & Places",
-    "count": 531,
+    "count": 534,
     "animated": 311,
-    "static": 220
+    "static": 223
   }
 ]

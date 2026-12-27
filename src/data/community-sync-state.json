@@ -3,14 +3,14 @@
     "mode": "recent",
     "endpoint": "https://slackmojis.com/emojis.json",
     "catalogPages": 215,
-    "discovered": 107038,
-    "sensitiveFilteredThisRun": 345,
-    "safeCandidates": 106693,
-    "missingBeforeRun": 2046,
+    "discovered": 107250,
+    "sensitiveFilteredThisRun": 346,
+    "safeCandidates": 106904,
+    "missingBeforeRun": 2185,
     "attemptedThisRun": 75,
-    "importedThisRun": 74,
-    "failedThisRun": 1,
-    "lastRunAt": "2026-12-14T03:55:41.947Z"
+    "importedThisRun": 75,
+    "failedThisRun": 0,
+    "lastRunAt": "2026-12-27T18:11:38.222Z"
   },
   "discadia": {
     "cursor": 0,
