@@ -48,7 +48,7 @@ const remaining = status();
 if (remaining) {
   throw new Error('Worktree must be clean before reconciling.\n' + remaining);
 }
-git('fetch', 'origin', 'data');
+git('fetch', 'origin', 'refs/heads/data:refs/remotes/origin/data');
 const dataHead = git('rev-parse', 'origin/data');
 const importHead = git('rev-parse', 'HEAD');
 if (gitSuccessful('merge-base', '--is-ancestor', dataHead, importHead)) {
@@ -96,7 +96,9 @@ runNode('verify-data.mjs', [], { ...process.env, VERIFY_DATA_SKIP_ASSETS: '1' })
 runNode('emoji-store.mjs', ['shard']);
 runNode('emoji-store.mjs', ['hydrate']);
 runNode('verify-data.mjs', [], {
-  ...process.env, VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/' + source + '/'
+  ...process.env, VERIFY_DATA_ASSET_PREFIXES: source === 'emojigg'
+    ? '/emojis/community/emojigg/,/emojis/community/emojigg-pepe/'
+    : '/emojis/community/' + source + '/'
 });
 runNode('emoji-store.mjs', ['shard']);
 

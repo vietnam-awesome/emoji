@@ -5,7 +5,7 @@ import test from 'node:test';
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
 for (const [label, path, verifyStep, prefix] of [
-  ['Emoji.gg', '.github/workflows/import-emojigg.yml', 'Verify Emoji.gg metadata and checked-out assets', '/emojis/community/emojigg/'],
+  ['Emoji.gg', '.github/workflows/import-emojigg.yml', 'Verify Emoji.gg metadata and checked-out assets', '/emojis/community/emojigg/,/emojis/community/emojigg-pepe/'],
   ['Discadia', '.github/workflows/import-community.yml', 'Verify Discadia metadata and checked-out assets', '/emojis/community/discadia/'],
   ['Slackmojis', '.github/workflows/import-slackmojis.yml', 'Verify Slackmojis metadata and checked-out assets', '/emojis/community/slackmojis/'],
 ]) {
@@ -60,7 +60,7 @@ test('Slackmojis runs independently without Chromium or Discadia import', async 
   assert.match(slack, /--limit="\$IMPORT_LIMIT"/);
   assert.match(slack, /--concurrency="\$SLACKMOJIS_CONCURRENCY"/);
   assert.doesNotMatch(slack, /playwright install|import-community\.mjs|public\/emojis\/community\/discadia/);
-  assert.match(slack, /--draft; then/);
+  assert.match(slack, /publish-import\.sh/);
   assert.match(slack, /group: emoji-data-write/);
   assert.match(discadia, /run: node \.\.\/app\/scripts\/import-community\.mjs --source=discadia/);
   assert.doesNotMatch(discadia, /import-slackmojis\.mjs|public\/emojis\/community\/slackmojis/);
