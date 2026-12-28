@@ -22,6 +22,10 @@ for (const path of workflows) {
     }
     assert.match(workflow, /group: emoji-data-write\s+queue: max/);
     assert.doesNotMatch(workflow, /gh pr |pull-requests: write|continue-on-error: true/);
+    assert.match(workflow, /published: .*steps.publish.outcome == .success./);
+    assert.match(workflow, /if: needs\.(import|sync)\.outputs.published == .true./);
+    assert.match(workflow, /gh workflow run deploy-pages\.yml/);
+    assert.match(workflow, /gh workflow run sync-turso\.yml/);
     assert.match(workflow, /Recovery summary/);
   });
 }

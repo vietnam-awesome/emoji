@@ -31,6 +31,8 @@ concurrency:
 
 jobs:
   sync:
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
     runs-on: ubuntu-latest
     env:
       SYNC_SOURCE: ${{ github.event.inputs.source || 'all' }}
@@ -148,6 +150,7 @@ jobs:
           git push --set-upstream origin "HEAD:$IMPORT_BRANCH"
 
       - name: Publish verified import to data
+        id: publish
         if: ${{ steps.sync_commit.outputs.created == 'true' }}
         working-directory: data
         env:
@@ -160,3 +163,21 @@ jobs:
           IMPORT_BRANCH: ${{ steps.review_branch.outputs.name }}
         run: |
           echo "Import failed. Check for a saved checkpoint on \`${IMPORT_BRANCH:-unavailable}\` before retrying." >> "$GITHUB_STEP_SUMMARY"
+
+  # GITHUB_TOKEN pushes do not trigger the data branch push workflow.
+  refresh:
+    needs: sync
+    if: needs.sync.outputs.published == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch production Pages build
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Dispatch Turso sync
+        if: ${{ !cancelled() }}
+        run: |
+          gh workflow run sync-turso.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f dry_run=false -f force=false -f optimize_fts=false
