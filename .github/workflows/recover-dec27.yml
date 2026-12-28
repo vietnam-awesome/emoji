@@ -1,0 +1,92 @@
+name: Recover December 27 imports
+on:
+  push:
+    branches: [repair/recover-dec27]
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: scripts
+      - uses: actions/checkout@v7
+        with:
+          path: data
+          ref: data
+          fetch-depth: 0
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /src/data/
+            /public/emojis/community/emojigg/
+            /public/emojis/community/emojigg-pepe/
+            /public/emojis/community/discords/
+            /public/emojis/community/slackmojis/
+            /public/emojis/community/discadia/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Combine additions and validate all four sources
+        working-directory: data
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 92fe54c74802c9b56a7636b73f00af8e7e250a47
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c import/recovered-dec27
+          node ../app/scripts/emoji-store.mjs hydrate
+          cp src/data/emojis.json "$RUNNER_TEMP/base.json"
+          while read -r source sha; do
+            git merge-base --is-ancestor HEAD "$sha"
+            prefix="public/emojis/community/$source"
+            git diff --no-renames --diff-filter=A --name-only -z HEAD "$sha" -- "$prefix/" > "$RUNNER_TEMP/assets"
+            if test -s "$RUNNER_TEMP/assets"; then
+              git restore --source="$sha" --staged --worktree --pathspec-from-file="$RUNNER_TEMP/assets" --pathspec-file-nul
+            fi
+            git show "$sha:src/data/community-sync-state.json" > "$RUNNER_TEMP/state.json"
+            SOURCE="$source" SHA_IMPORT="$sha" node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {mergeImportedSource} from '../app/scripts/lib/merge-import-data.mjs';
+          const {SOURCE:source,SHA_IMPORT:sha,RUNNER_TEMP:tmp}=process.env;
+          const read=p=>JSON.parse(fs.readFileSync(p));
+          const show=p=>JSON.parse(execFileSync('git',['show',sha+':'+p],{maxBuffer:64*1024*1024}));
+          const file='src/data/emojis.json';
+          const stateFile='src/data/community-sync-state.json';
+          const state=read(stateFile);
+          const importedState=read(tmp+'/state.json');
+          if(importedState[source]) state[source]=importedState[source];
+          fs.writeFileSync(stateFile,JSON.stringify(state,null,2)+'\n');
+          const dir='src/data/emojis/';
+          const manifest=show(dir+'index.json');
+          const imported=manifest.chunks.flatMap(c=>show(dir+(typeof c==='string'?c:c.file)).filter(r=>r.source===source));
+          const result=mergeImportedSource(read(file),imported,source);
+          console.log(source,result.added);
+          fs.writeFileSync(file,JSON.stringify(result.records));
+          JS
+          done <<'IMPORTS'
+          slackmojis 9772886a0ef18883adb1f28e293e031fd490ad46
+          discords b03cd53f073b0c00c2b49562289520461fb61b97
+          discadia 46d383b0a550587644b47105dcc5b12ffd360a94
+          emojigg 46a70e200d41ec6553fdad5bc6c4625d8ecd294e
+          IMPORTS
+          node ../app/scripts/emoji-store.mjs shard
+          node ../app/scripts/emoji-store.mjs hydrate
+          VERIFY_DATA_ASSET_PREFIXES='/emojis/community/emojigg/,/emojis/community/emojigg-pepe/,/emojis/community/discords/,/emojis/community/slackmojis/,/emojis/community/discadia/' node ../app/scripts/verify-data.mjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const ids=new Set(JSON.parse(fs.readFileSync('src/data/emojis.json')).map(r=>r.id));
+          const base=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+'/base.json'));
+          if(ids.size<=base.length || base.some(r=>!ids.has(r.id))) throw Error('Unexpected catalog loss or empty import');
+          JS
+          rm src/data/emojis.json
+          git add src/data
+          git diff --cached --shortstat
+          git commit -m 'chore(data): recover December 27 additions without dropping legacy Pepe records'
+          git push origin HEAD:refs/heads/import/recovered-dec27
