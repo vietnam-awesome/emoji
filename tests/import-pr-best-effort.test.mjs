@@ -14,21 +14,23 @@ const workflows = [
 ];
 
 for (const path of workflows) {
-  test(`${path} treats review PR creation as best-effort`, async () => {
+  test(`${path} publishes only after verification and checkpoint push`, async () => {
     const workflow = await read(path);
-
-    assert.match(workflow, /compare_url=/);
-    assert.match(workflow, /gh pr list/);
-    assert.match(workflow, /if gh pr create/);
-    assert.match(workflow, /Automatic PR creation is unavailable/);
-    assert.match(workflow, /Create the PR manually:/);
-    assert.match(workflow, /exit 0/);
+    const publish = workflow.indexOf('bash ../app/scripts/publish-import.sh');
+    for (const marker of ['VERIFY_DATA_ASSET_PREFIXES:', 'git push', 'verify-data.mjs']) {
+      assert.ok(workflow.indexOf(marker) >= 0 && workflow.lastIndexOf(marker) < publish, marker);
+    }
+    assert.match(workflow, /group: emoji-data-write\s+queue: max/);
+    assert.doesNotMatch(workflow, /gh pr |pull-requests: write|continue-on-error: true/);
+    assert.match(workflow, /published: .*steps.publish.outcome == .success./);
+    assert.match(workflow, /if: needs\.(import|sync)\.outputs.published == .true./);
+    assert.match(workflow, /gh workflow run deploy-pages\.yml/);
+    assert.match(workflow, /gh workflow run sync-turso\.yml/);
     assert.match(workflow, /Recovery summary/);
-
-    assert.doesNotMatch(
-      workflow,
-      /pr_url="\$\(gh pr create/,
-      'unprotected command substitution would make a verified import fail when Actions cannot create PRs',
-    );
   });
 }
+
+test('Emoji.gg checks out legacy images and fails closed on unreadable assets', async () => {
+  assert.match(await read(workflows[3]), /\/public\/emojis\/community\/emojigg-pepe\//);
+  assert.match(await read('scripts/import-emojigg.mjs'), /throw new Error\(`Cannot read existing Emoji.gg asset/);
+});

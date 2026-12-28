@@ -50,7 +50,7 @@ test('VERIFY_DATA_ASSET_PREFIXES checks only assets present in a sparse checkout
     );
 
     const scoped = runVerify(root, {
-      VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/',
+      VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/,/emojis/community/emojigg-pepe/',
     });
     assert.equal(scoped.status, 0, scoped.stderr);
     assert.match(scoped.stdout, /checked 1 local asset\(s\)/);
@@ -58,7 +58,7 @@ test('VERIFY_DATA_ASSET_PREFIXES checks only assets present in a sparse checkout
 
     await rm(path.join(root, 'public', 'emojis', 'community', 'emojigg', 'one.png'));
     const missingScoped = runVerify(root, {
-      VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/',
+      VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/,/emojis/community/emojigg-pepe/',
     });
     assert.equal(missingScoped.status, 1);
     assert.match(missingScoped.stderr, /\[missing local asset\] emojigg-1/);
@@ -71,7 +71,7 @@ test('VERIFY_DATA_ASSET_PREFIXES checks only assets present in a sparse checkout
 test('all sparse data workflows declare an explicit asset-verification mode', async () => {
   const expectations = new Map([
     ['.github/workflows/ci.yml', "VERIFY_DATA_SKIP_ASSETS: '1'"],
-    ['.github/workflows/import-emojigg.yml', "VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/'"],
+    ['.github/workflows/import-emojigg.yml', "VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/emojigg/,/emojis/community/emojigg-pepe/'"],
     ['.github/workflows/import-community.yml', "VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/discadia/'"],
     ['.github/workflows/import-slackmojis.yml', "VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/slackmojis/'"],
     ['.github/workflows/import-discords.yml', "VERIFY_DATA_ASSET_PREFIXES: '/emojis/community/discords/'"],

@@ -344,9 +344,7 @@ async function pruneInvalidExistingEmojiGg(records) {
         continue;
       }
     } catch (error) {
-      removed += 1;
-      console.warn(`[${SOURCE.label}] dropping unreadable existing asset ${record.id}: ${error.message}`);
-      continue;
+      throw new Error(`Cannot read existing Emoji.gg asset ${record.image}. Check sparse checkout before importing.`, { cause: error });
     }
 
     valid.push(record);

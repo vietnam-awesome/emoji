@@ -13,7 +13,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 env:
   APP_BRANCH: main
@@ -22,10 +21,12 @@ env:
 
 concurrency:
   group: emoji-data-write
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   import:
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
@@ -168,56 +169,35 @@ jobs:
           IMPORT_BRANCH: ${{ steps.review_branch.outputs.name }}
         run: node ../app/scripts/reconcile-import-branch.mjs --source=discadia --branch="$IMPORT_BRANCH"
 
-      - name: Open review PR
+      - name: Publish verified import to data
+        id: publish
         if: ${{ steps.checkpoint.outputs.created == 'true' }}
+        working-directory: data
         env:
-          GH_TOKEN: ${{ github.token }}
           IMPORT_BRANCH: ${{ steps.review_branch.outputs.name }}
-        shell: bash
-        run: |
-          set -uo pipefail
-
-          compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/${DATA_BRANCH}...${IMPORT_BRANCH}?expand=1"
-          existing="$(gh pr list \
-            --repo "$GITHUB_REPOSITORY" \
-            --base "$DATA_BRANCH" \
-            --head "$IMPORT_BRANCH" \
-            --state open \
-            --json number,url \
-            --jq '.[0] | select(.) | "\(.number) \(.url)"' 2>/dev/null || true)"
-
-          if [ -n "$existing" ]; then
-            echo "Review PR already exists: $existing"
-          else
-            printf -v pr_body 'Verified Discadia emoji import from Actions run `%s` on branch `%s`.\n\nThe import checkpoint was pushed before scoped asset verification. A failed PR operation does not invalidate or delete the imported data.' "$GITHUB_RUN_ID" "$IMPORT_BRANCH"
-
-            if gh pr create \
-              --repo "$GITHUB_REPOSITORY" \
-              --base "$DATA_BRANCH" \
-              --head "$IMPORT_BRANCH" \
-              --title "Import Discadia Emoji #${GITHUB_RUN_NUMBER}" \
-              --body "$pr_body"; then
-              echo "Review PR created."
-            else
-              echo "::warning::Automatic PR creation is unavailable. Import and verification already succeeded."
-              echo "::warning::Create the PR manually: $compare_url"
-            fi
-          fi
-
-          exit 0
+        run: bash ../app/scripts/publish-import.sh "$IMPORT_BRANCH" discadia
 
       - name: Recovery summary
-        if: ${{ always() }}
+        if: failure()
         env:
           IMPORT_BRANCH: ${{ steps.review_branch.outputs.name }}
-        shell: bash
         run: |
-          {
-            echo "### Discadia import recovery"
-            echo "- Import branch: \`${IMPORT_BRANCH:-not-created}\`"
-            echo "- Imported data is pushed before pull-request creation."
-            echo "- Pull-request creation is best-effort and cannot fail an already verified import."
-            if [ -n "${IMPORT_BRANCH:-}" ]; then
-              echo "- Manual PR: https://github.com/${GITHUB_REPOSITORY}/compare/${DATA_BRANCH}...${IMPORT_BRANCH}?expand=1"
-            fi
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Import failed. Check for a saved checkpoint on \`${IMPORT_BRANCH:-unavailable}\` before retrying." >> "$GITHUB_STEP_SUMMARY"
+
+  # GITHUB_TOKEN pushes do not trigger the data branch push workflow.
+  refresh:
+    needs: import
+    if: needs.import.outputs.published == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch production Pages build
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Dispatch Turso sync
+        if: ${{ !cancelled() }}
+        run: |
+          gh workflow run sync-turso.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f dry_run=false -f force=false -f optimize_fts=false

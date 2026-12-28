@@ -33,34 +33,27 @@ on:
         required: false
         default: ""
         type: string
-      _worker:
-        description: "Internal worker mode. Leave disabled when starting an import manually."
-        required: true
-        default: false
-        type: boolean
   schedule:
     - cron: "30 0 * * 0"
 
 permissions:
   contents: write
-  actions: write
-  pull-requests: write
 
 env:
   APP_BRANCH: main
   DATA_BRANCH: data
   IMPORT_BRANCH_PREFIX: import/discords
-  WORKFLOW_FILE: import-discords.yml
 
 concurrency:
-  group: discords-import-${{ github.event_name == 'workflow_dispatch' && inputs._worker == true && github.ref_name || 'launcher' }}
-  cancel-in-progress: false
+  group: emoji-data-write
+  queue: max
 
 jobs:
-  launch:
-    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs._worker != true) }}
+  import:
+    outputs:
+      published: ${{ steps.publish.outcome == 'success' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 240
     env:
       IMPORT_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || 'all' }}
       IMPORT_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.limit || '75' }}
@@ -79,6 +72,7 @@ jobs:
           set -euo pipefail
 
           if [ -n "$RESUME_BRANCH" ]; then
+            git check-ref-format --branch "$RESUME_BRANCH" >/dev/null
             case "$RESUME_BRANCH" in
               import/discords-*) ;;
               *)
@@ -99,53 +93,9 @@ jobs:
               -f sha="$data_sha" >/dev/null
           fi
 
+          echo "IMPORT_BRANCH=$import_branch" >> "$GITHUB_ENV"
           echo "name=$import_branch" >> "$GITHUB_OUTPUT"
           echo "Import branch: $import_branch"
-
-      - name: Dispatch this workflow on the import branch
-        env:
-          GH_TOKEN: ${{ github.token }}
-          IMPORT_BRANCH: ${{ steps.branch.outputs.name }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          gh workflow run "$WORKFLOW_FILE" \
-            --repo "$GITHUB_REPOSITORY" \
-            --ref "$IMPORT_BRANCH" \
-            -f tag="$IMPORT_TAG" \
-            -f limit="$IMPORT_LIMIT" \
-            -f start_batch="$IMPORT_START_BATCH" \
-            -f max_pages="$IMPORT_MAX_PAGES" \
-            -f concurrency="$IMPORT_CONCURRENCY" \
-            -f resume_branch="$RESUME_BRANCH" \
-            -f _worker=true
-
-          echo "Worker dispatched on branch: $IMPORT_BRANCH"
-
-  import:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs._worker == true }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 240
-    env:
-      IMPORT_TAG: ${{ inputs.tag }}
-      IMPORT_LIMIT: ${{ inputs.limit }}
-      IMPORT_START_BATCH: ${{ inputs.start_batch }}
-      IMPORT_MAX_PAGES: ${{ inputs.max_pages }}
-      IMPORT_CONCURRENCY: ${{ inputs.concurrency }}
-
-    steps:
-      - name: Verify import branch
-        shell: bash
-        run: |
-          set -euo pipefail
-          case "$GITHUB_REF_NAME" in
-            import/discords-*) ;;
-            *)
-              echo "Refusing to run Discords import on '$GITHUB_REF_NAME'. Expected import/discords-*." >&2
-              exit 1
-              ;;
-          esac
-          echo "Import worker branch: $GITHUB_REF_NAME"
 
       - name: Checkout importer runtime from main
         uses: actions/checkout@v7
@@ -164,7 +114,7 @@ jobs:
       - name: Checkout import branch
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.ref_name }}
+          ref: ${{ steps.branch.outputs.name }}
           persist-credentials: true
           path: data
           fetch-depth: 0
@@ -172,7 +122,6 @@ jobs:
           sparse-checkout: |
             /src/data/
             /public/emojis/community/discords/
-            /.github/workflows/import-discords.yml
           sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
@@ -247,7 +196,7 @@ jobs:
           fi
 
           git commit -m "chore(data): checkpoint Discords.com import"
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git push origin "HEAD:$IMPORT_BRANCH"
           echo "created=true" >> "$GITHUB_OUTPUT"
           echo "Checkpoint pushed before verification."
 
@@ -280,58 +229,42 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "chore(data): finalize verified Discords.com import"
           fi
-          git push origin "HEAD:$GITHUB_REF_NAME"
+          git push origin "HEAD:$IMPORT_BRANCH"
 
-      - name: Open review PR
+      - name: Reconcile import against latest data
         if: ${{ steps.resume.outputs.skip_import == 'true' || steps.checkpoint.outputs.created == 'true' }}
+        working-directory: data
+        run: node ../app/scripts/reconcile-import-branch.mjs --source=discords --branch="$IMPORT_BRANCH"
+
+      - name: Publish verified import to data
+        id: publish
+        if: ${{ steps.resume.outputs.skip_import == 'true' || steps.checkpoint.outputs.created == 'true' }}
+        working-directory: data
         env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -uo pipefail
-
-          compare_url="https://github.com/${GITHUB_REPOSITORY}/compare/${DATA_BRANCH}...${GITHUB_REF_NAME}?expand=1"
-          existing="$(gh pr list \
-            --repo "$GITHUB_REPOSITORY" \
-            --base "$DATA_BRANCH" \
-            --head "$GITHUB_REF_NAME" \
-            --state open \
-            --json number \
-            --jq '.[0].number // empty' 2>/dev/null || true)"
-
-          if [ -n "$existing" ]; then
-            if gh pr ready "$existing" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              echo "PR #$existing is ready for review."
-            else
-              echo "::warning::Verified import is safe on $GITHUB_REF_NAME, but PR #$existing could not be marked ready automatically."
-            fi
-          else
-            printf -v body 'Verified Discords.com import from branch `%s`.\n\nThe import checkpoint was pushed before verification. A failed PR operation does not invalidate or delete the imported data.' "$GITHUB_REF_NAME"
-
-            if gh pr create \
-              --repo "$GITHUB_REPOSITORY" \
-              --base "$DATA_BRANCH" \
-              --head "$GITHUB_REF_NAME" \
-              --title "Import Discords.com Emojis #${GITHUB_RUN_NUMBER}" \
-              --body "$body" >/dev/null 2>&1; then
-              echo "Review PR created."
-            else
-              echo "::warning::Automatic PR creation is unavailable. Import and verification already succeeded."
-              echo "::warning::Create the PR manually: $compare_url"
-            fi
-          fi
-
-          exit 0
+          IMPORT_BRANCH: ${{ steps.branch.outputs.name }}
+        run: bash ../app/scripts/publish-import.sh "$IMPORT_BRANCH" discords
 
       - name: Recovery summary
-        if: ${{ always() }}
-        shell: bash
+        if: failure()
+        env:
+          IMPORT_BRANCH: ${{ steps.branch.outputs.name }}
         run: |
-          {
-            echo "### Discords import recovery"
-            echo "- Import branch: \`$GITHUB_REF_NAME\`"
-            echo "- Long-running import is checkpointed and pushed before verification."
-            echo "- Re-running a failed worker automatically skips the download/import once that checkpoint exists."
-            echo "- Pull-request creation is best-effort and cannot fail a verified import."
-            echo "- Worker timeout: 240 minutes."
-          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Import failed. Check for a saved checkpoint on \`${IMPORT_BRANCH:-unavailable}\` before retrying." >> "$GITHUB_STEP_SUMMARY"
+
+  # GITHUB_TOKEN pushes do not trigger the data branch push workflow.
+  refresh:
+    needs: import
+    if: needs.import.outputs.published == 'true'
+    permissions:
+      actions: write
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Dispatch production Pages build
+        run: gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Dispatch Turso sync
+        if: ${{ !cancelled() }}
+        run: |
+          gh workflow run sync-turso.yml --repo "$GITHUB_REPOSITORY" --ref main \
+            -f dry_run=false -f force=false -f optimize_fts=false
